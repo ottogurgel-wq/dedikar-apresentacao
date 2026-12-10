@@ -331,6 +331,21 @@ body.lock{overflow:hidden}
   .x{top:-52px}
 }
 #outros-projetos .c5{gap:14px}#outros-projetos .card{padding:14px 14px 18px}#outros-projetos .mini-shot img{aspect-ratio:4/3}#outros-projetos .card h3{font-size:clamp(17px,1.35vw,21px)}#outros-projetos .card p.small{font-size:clamp(13px,1.02vw,15px)}
+.demos{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,1.6vw,22px)}
+.demo{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--accent-line);background:rgba(56,217,236,.08);color:var(--fg);font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s,border-color .2s;position:relative;z-index:2}
+.demo svg{width:14px;height:14px}
+.demo:hover{background:rgba(56,217,236,.18);border-color:var(--accent);transform:translateY(-1px)}
+.demo.mini{padding:6px 12px;font-size:11px;margin-top:12px;align-self:flex-start}
+.card .demo.mini{position:absolute;top:10px;right:10px;margin:0;width:30px;height:30px;padding:0;justify-content:center;font-size:0;gap:0;background:rgba(11,11,16,.88);backdrop-filter:blur(6px)}
+.slide>.demos{position:absolute;top:clamp(16px,3.2vh,30px);right:clamp(56px,6vw,96px);margin:0;z-index:5;justify-content:flex-end}
+@media (max-width:860px){.slide>.demos{position:static;margin:14px var(--gutter,20px) 0;justify-content:flex-start}}
+.demo.priv{display:none}
+.demos:not(:has(.demo:not(.priv))){display:none}
+body.presenter .demos{display:flex!important}
+body.presenter .demo.priv{display:inline-flex}
+body.presenter .demo.priv{border-style:dashed}
+.presenter-badge{position:fixed;left:16px;top:16px;z-index:60;display:none;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(255,190,80,.12);border:1px solid rgba(255,190,80,.5);color:#ffd28a}
+body.presenter .presenter-badge{display:block}
 </style>
 </head>
 <body>
@@ -465,6 +480,7 @@ body.lock{overflow:hidden}
     </div>
     <p class="body" style="color:#c9cad2">Comandados pelo WhatsApp, Telegram, voz ou painel, e ligados ao CRM. <span class="grad">A IA executa; quem decide é o dono.</span></p>
   </div>
+  <div class="demos"><a class="demo priv" href="https://claude.ai/artifact/Gu4vbjZMMxCCXwH5xtk3cm" target="_blank" rel="noopener">Painel dos agentes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -483,6 +499,7 @@ body.lock{overflow:hidden}
     <div class="refs"><span>NIST AI RMF</span><span>ISO/IEC 42001</span><span>LGPD</span><span>Política de uso de IA</span><span>Inventário e riscos</span><span>Fiscal automático dos agentes</span></div>
     <p class="small" style="color:var(--fg-3)">Normas usadas como referência do método e da nota de maturidade, em versão proporcional ao porte da empresa. Não é certificação nem parecer jurídico.</p>
   </div>
+  <div class="demos"><a class="demo" href="https://dedikaria.com.br/governanca" target="_blank" rel="noopener">Página da Intelligence<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -515,6 +532,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://crm.dedikaria.com.br/governanca/" target="_blank" rel="noopener">Abrir no Dedikar CRM<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a class="demo priv" href="https://claude.ai/artifact/RnsqyddNTJUXskVYf5vzyc" target="_blank" rel="noopener">Protótipo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -523,13 +541,13 @@ body.lock{overflow:hidden}
   <div class="inner">
     <div class="headblock"><span class="eyebrow">08 — Produtos e serviços</span><h2 class="h2">O que já está <i>rodando</i></h2></div>
     <div class="grid c4">
-      <div class="card hl"><span class="tag">Comercial</span><h3 class="serif">Dedikar CRM</h3><p class="small" style="color:var(--fg-2)">CRM conversacional para qualquer segmento: funis, WhatsApp, agentes 24h, precificador e relatórios.</p></div>
-      <div class="card"><span class="tag">Comercial</span><h3 class="serif">Orion</h3><p class="small">Prospecção: empresas novas todo dia, decisor apontado e cadência em vários canais.</p></div>
-      <div class="card"><span class="tag new">Novo · Reativa</span><h3 class="serif">Dedikar Reativa</h3><p class="small">Encontra na carteira quem pode comprar de novo e manda a mensagem certa no WhatsApp da empresa.</p></div>
-      <div class="card"><span class="tag new">Novo · Intelligence</span><h3 class="serif">Dedikar Intelligence</h3><p class="small">Departamento de IA terceirizado com governança, agentes e automações, e Central de Governança.</p></div>
-      <div class="card"><span class="tag">Intelligence</span><h3 class="serif">Dedikar Claw</h3><p class="small">Equipe de agentes de IA instalada no servidor da empresa, comandada por voz, WhatsApp e Telegram.</p></div>
-      <div class="card"><span class="tag">Gestão</span><h3 class="serif">Painéis de gestão</h3><p class="small">Caixa projetado, contas, DRE, frota e auditoria cruzando os relatórios do sistema atual.</p></div>
-      <div class="card"><span class="tag">Locadoras</span><h3 class="serif">Receita Recuperada</h3><p class="small">Atendimento 24h, CRM, site de reservas e rentabilidade por carro para locadoras.</p></div>
+      <div class="card hl"><span class="tag">Comercial</span><h3 class="serif">Dedikar CRM</h3><p class="small" style="color:var(--fg-2)">CRM conversacional para qualquer segmento: funis, WhatsApp, agentes 24h, precificador e relatórios.</p><a class="demo mini priv" href="https://crm.dedikaria.com.br/" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      <div class="card"><span class="tag">Comercial</span><h3 class="serif">Orion</h3><p class="small">Prospecção: empresas novas todo dia, decisor apontado e cadência em vários canais.</p><a class="demo mini priv" href="https://orion.dedikaria.com.br/" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      <div class="card"><span class="tag new">Novo · Reativa</span><h3 class="serif">Dedikar Reativa</h3><p class="small">Encontra na carteira quem pode comprar de novo e manda a mensagem certa no WhatsApp da empresa.</p><a class="demo mini" href="https://materiais.dedikaria.com.br/reativa/" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      <div class="card"><span class="tag new">Novo · Intelligence</span><h3 class="serif">Dedikar Intelligence</h3><p class="small">Departamento de IA terceirizado com governança, agentes e automações, e Central de Governança.</p><a class="demo mini" href="https://dedikaria.com.br/governanca" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      <div class="card"><span class="tag">Intelligence</span><h3 class="serif">Dedikar Claw</h3><p class="small">Equipe de agentes de IA instalada no servidor da empresa, comandada por voz, WhatsApp e Telegram.</p><a class="demo mini priv" href="https://claude.ai/artifact/Gu4vbjZMMxCCXwH5xtk3cm" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      <div class="card"><span class="tag">Gestão</span><h3 class="serif">Painéis de gestão</h3><p class="small">Caixa projetado, contas, DRE, frota e auditoria cruzando os relatórios do sistema atual.</p><a class="demo mini priv" href="https://claude.ai/artifact/LE2oeryx56cPnMnkkKHQzb" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      <div class="card"><span class="tag">Locadoras</span><h3 class="serif">Receita Recuperada</h3><p class="small">Atendimento 24h, CRM, site de reservas e rentabilidade por carro para locadoras.</p><a class="demo mini priv" href="https://claude.ai/artifact/DP4MuDnJBuqrYWeh5ARrPF" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
       <div class="card"><span class="tag">Educação</span><h3 class="serif">Dedikar Educação</h3><p class="small">Consultoria, captação, financeiro e IA no atendimento para escolas particulares.</p></div>
     </div>
   </div>
@@ -554,6 +572,7 @@ body.lock{overflow:hidden}
     </div>
     <div class="hub-img"><img src="img/p/reativa.webp" alt="Simulação da Reativa com oportunidades na carteira de uma empresa fictícia" width="1080" height="610"></div>
   </div>
+  <div class="demos"><a class="demo" href="https://materiais.dedikaria.com.br/reativa/" target="_blank" rel="noopener">Página da Reativa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a class="demo priv" href="https://claude.ai/artifact/4BrtfpJxwxL4UvnfzaTV3G" target="_blank" rel="noopener">Simulação ao vivo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -612,6 +631,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://gestao-pernambuco.netlify.app/" target="_blank" rel="noopener">Abrir a plataforma<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a class="demo priv" href="https://claude.ai/artifact/LE2oeryx56cPnMnkkKHQzb" target="_blank" rel="noopener">Demo com locadora fictícia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -642,6 +662,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://crm.pernambucolocadora.com.br/" target="_blank" rel="noopener">Abrir o CRM<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -665,6 +686,7 @@ body.lock{overflow:hidden}
       <button type="button" class="phone lb-one" data-src="img/p/site-locadora-m.webp" data-cap="Site da locadora no celular"><div class="phone-in"><img src="img/p/site-locadora-m.webp" alt="Site da locadora no celular" width="640" height="1385" loading="lazy"></div></button>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://pernambucolocadora.com.br/" target="_blank" rel="noopener">Abrir o site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -688,6 +710,7 @@ body.lock{overflow:hidden}
       <button type="button" class="phone lb-one" data-src="img/p/site-dedikar-m.webp" data-cap="Site da Dedikar IA no celular"><div class="phone-in"><img src="img/p/site-dedikar-m.webp" alt="Site da Dedikar IA no celular" width="640" height="1329" loading="lazy"></div></button>
     </div>
   </div>
+  <div class="demos"><a class="demo" href="https://dedikaria.com.br/" target="_blank" rel="noopener">dedikaria.com.br<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -717,6 +740,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://claude.ai/artifact/KpftdobT8HN2bfNnGc164v" target="_blank" rel="noopener">Abrir o protótipo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -745,6 +769,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://claude.ai/artifact/35ssQDiLXQ1jdmwwMSqUhM" target="_blank" rel="noopener">Abrir o protótipo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -774,6 +799,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://orion.dedikaria.com.br/" target="_blank" rel="noopener">Abrir o Orion<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -803,6 +829,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://crm.dedikaria.com.br/" target="_blank" rel="noopener">Abrir o Dedikar CRM<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -831,6 +858,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://claude.ai/artifact/X1vvFqtarbEBbGJ9qorGnm" target="_blank" rel="noopener">Painel financeiro<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a class="demo priv" href="https://claude.ai/artifact/LRfiP5Ci2EdLCMo8fwWLfX" target="_blank" rel="noopener">CRM da pousada<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -860,6 +888,7 @@ body.lock{overflow:hidden}
       <p class="g-cap"></p>
     </div>
   </div>
+  <div class="demos"><a class="demo priv" href="https://claude.ai/artifact/WP91wbw7LrQ3Qj94rJpCfU" target="_blank" rel="noopener">Abrir o protótipo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
@@ -895,11 +924,11 @@ body.lock{overflow:hidden}
   <div class="inner">
     <div class="headblock"><span class="eyebrow">11 — Projetos realizados</span><h2 class="h2">Outros projetos em diferentes segmentos</h2></div>
     <div class="grid c5">
-      <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/agendamento.webp" data-cap="Formulário do site: o lead escolhe o dia e a reunião entra na agenda com Google Meet"><img src="img/p/agendamento.webp" alt="Formulário de agendamento" loading="lazy"></button><span class="label">Vendas</span><h3>Agendamento automático</h3><p class="small">Lead escolhe o dia, recebe convite com Meet, pré-diagnóstico por e-mail e lembretes; o vendedor recebe o resumo.</p></div>
-      <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/flat.webp" data-cap="Painel de aluguel por temporada (dados de exemplo)"><img src="img/p/flat.webp" alt="Painel de aluguel por temporada" loading="lazy"></button><span class="label">Aluguel por temporada</span><h3>Flat na praia</h3><p class="small">Reservas, hóspedes e preços num painel, com o calendário do Airbnb e agente no WhatsApp.</p></div>
+      <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/agendamento.webp" data-cap="Formulário do site: o lead escolhe o dia e a reunião entra na agenda com Google Meet"><img src="img/p/agendamento.webp" alt="Formulário de agendamento" loading="lazy"></button><span class="label">Vendas</span><h3>Agendamento automático</h3><p class="small">Lead escolhe o dia, recebe convite com Meet, pré-diagnóstico por e-mail e lembretes; o vendedor recebe o resumo.</p><a class="demo mini" href="https://dedikaria.com.br/#contato" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/flat.webp" data-cap="Painel de aluguel por temporada (dados de exemplo)"><img src="img/p/flat.webp" alt="Painel de aluguel por temporada" loading="lazy"></button><span class="label">Aluguel por temporada</span><h3>Flat na praia</h3><p class="small">Reservas, hóspedes e preços num painel, com o calendário do Airbnb e agente no WhatsApp.</p><a class="demo mini priv" href="https://claude.ai/artifact/1r4zNFHX7P4qDtruEBXGzn" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
       <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/paineis-gestao.webp" data-cap="Painel de market share por cidade e bairro (nome do cliente e números borrados)"><img src="img/p/paineis-gestao.webp" alt="Painel de market share" loading="lazy"></button><span class="label">Comercial</span><h3>Painéis de gestão</h3><p class="small">Market share, churn, caixa vendido × faturado e funis de vendas.</p></div>
-      <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/flow.webp" data-cap="Dedikar Flow: contas, saldo do banco e faturas lidas pela IA (modo demonstração)"><img src="img/p/flow.webp" alt="Dedikar Flow" loading="lazy"></button><span class="label">Finanças</span><h3>Dedikar Flow</h3><p class="small">Contas a pagar e receber, saldo do banco por Open Finance e faturas lidas pela IA, já categorizadas.</p></div>
-      <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/instagram.webp" data-cap="Perfil @dedikar.ia: posts produzidos com IA e publicados por agente"><img src="img/p/instagram.webp" alt="Perfil @dedikar.ia no Instagram" loading="lazy"></button><span class="label">Marketing</span><h3>Crescimento digital</h3><p class="small">Google Ads, perfil no Google e Instagram com posts aprovados pelo dono e publicados por agente.</p></div>
+      <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/flow.webp" data-cap="Dedikar Flow: contas, saldo do banco e faturas lidas pela IA (modo demonstração)"><img src="img/p/flow.webp" alt="Dedikar Flow" loading="lazy"></button><span class="label">Finanças</span><h3>Dedikar Flow</h3><p class="small">Contas a pagar e receber, saldo do banco por Open Finance e faturas lidas pela IA, já categorizadas.</p><a class="demo mini priv" href="https://claude.ai/artifact/LJ3LEv4sx441nkz2XzYdXj" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/instagram.webp" data-cap="Perfil @dedikar.ia: posts produzidos com IA e publicados por agente"><img src="img/p/instagram.webp" alt="Perfil @dedikar.ia no Instagram" loading="lazy"></button><span class="label">Marketing</span><h3>Crescimento digital</h3><p class="small">Google Ads, perfil no Google e Instagram com posts aprovados pelo dono e publicados por agente.</p><a class="demo mini" href="https://www.instagram.com/dedikar.ia/" target="_blank" rel="noopener" title="Abrir demonstração" aria-label="Abrir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
     </div>
   </div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
@@ -978,6 +1007,7 @@ body.lock{overflow:hidden}
   </div>
 </div>
 
+<div class="presenter-badge" aria-live="polite">Modo apresentação · D para sair</div>
 <script>
 /* padrão visual do site: palavras surgindo, fade dos blocos e brilho do mouse */
 (function(){
@@ -1031,7 +1061,8 @@ function go(i){ i=Math.max(0,Math.min(total-1,i)); slides[i].scrollIntoView({beh
 $('prev').addEventListener('click',function(){go(current()-1)});
 $('next').addEventListener('click',function(){go(current()+1)});
 function current(){ var mid=innerHeight*0.45, best=0; slides.forEach(function(s,i){ if(s.getBoundingClientRect().top<=mid) best=i; }); return best; }
-var tick=false; addEventListener('scroll',function(){ if(tick)return; tick=true; requestAnimationFrame(function(){ mark(current()); tick=false; }); },{passive:true});
+var tick=false; addEventListener('scroll',function(){ if(tick)return; tick=true; requestAnimationFrame(function(){ mark(current());
+ tick=false; }); },{passive:true});
 
 /* ===== galerias ===== */
 var LB={items:[],i:0,title:''};
@@ -1129,6 +1160,10 @@ if(camadas.length)requestAnimationFrame(quadro);
     setTimeout(()=>s.querySelectorAll('.rv').forEach(x=>{x.style.transitionDelay='0s';x.classList.add('done')}),1700);}),{threshold:.18});
   document.querySelectorAll('.slide').forEach(s=>io2.observe(s));
 })();
+/* modo apresentação: links de demonstração privados (?demo ou tecla D) */
+(function(){var on=/[?&#](demo|apresentador)\b/.test(location.search+location.hash);if(on)document.body.classList.add('presenter');
+document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if((e.key==='d'||e.key==='D')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){document.body.classList.toggle('presenter');}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.demo');if(a)e.stopPropagation();},true);})();
 </script>
 
 </body>
