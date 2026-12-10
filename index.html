@@ -130,6 +130,26 @@ p,ul{margin:0}
 #locadoras .card{padding:clamp(12px,min(1.2vw,1.8vh),20px)}
 #locadoras .small{font-size:clamp(12.5px,min(1vw,1.7vh),15px);line-height:1.4}
 #agentes .card{padding:clamp(14px,min(1.6vw,2.4vh),26px)}
+/* hub */
+.hub{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hub-img{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hub-img img{display:block;width:100%;height:auto;animation:dkFloat 7s ease-in-out infinite}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,14px)}
+.pillar{padding:clamp(12px,min(1.2vw,1.8vh),18px);gap:4px}
+.pillar .verb{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.pillar h3{font-size:clamp(16px,min(1.3vw,2.3vh),20px)}
+.pillar p{font-size:clamp(12.5px,min(1vw,1.7vh),14.5px);line-height:1.4;color:var(--fg-2)}
+.refs{display:flex;flex-wrap:wrap;gap:8px}
+.refs span{font-family:var(--mono);font-size:11.5px;letter-spacing:1px;color:#9fd9e2;border:1px solid rgba(56,217,236,.28);background:rgba(56,217,236,.06);border-radius:6px;padding:6px 10px}
+.c6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.hub{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pillars,.c6{grid-template-columns:minmax(0,1fr)}}
+#intelligence .inner{gap:clamp(12px,2vh,24px)}
+#intelligence .card{padding:clamp(12px,min(1.2vw,1.8vh),20px)}
+#intelligence .step .n{font-size:clamp(24px,min(2.2vw,4vh),36px)}
+#intelligence .small{font-size:clamp(12.5px,min(1vw,1.7vh),15px);line-height:1.4}
+#reativa .checks li{padding:8px 0}
+.hub{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 /* 6 método */
 .step{border-top:4px solid var(--accent)}
 .step .n{font-family:var(--display);font-size:clamp(44px,min(4.4vw,7.5vh),72px);font-weight:700;line-height:1;color:var(--accent)}
@@ -273,10 +293,10 @@ body.lock{overflow:hidden}
   </div>
   <div style="display:flex;flex-direction:column;gap:clamp(18px,3vh,34px)">
     <h1>Dedikar <span class="ia">IA</span></h1>
-    <p class="tagline">Recuperamos a receita que a sua empresa perde todo mês, com sistemas inteligentes, agentes de IA e gestão de verdade.</p>
+    <p class="tagline">Venda mais. Reduza custos. <span class="grad">Recupere seu tempo.</span> Seis soluções para uma nova forma de gerir a sua empresa, com tecnologia própria, agentes de IA e gestão de verdade.</p>
   </div>
   <div class="cover-bot">
-    <span>Consultoria · Sistemas sob medida · Agentes de IA 24h</span>
+    <span>Comercial · Reativa · Gestão · Intelligence · Transformação · Educação</span>
     <span class="hint">Use <kbd>←</kbd> <kbd>→</kbd> ou role a página</span>
     <span>Apresentação institucional · 2026</span>
   </div>
@@ -314,17 +334,20 @@ body.lock{overflow:hidden}
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
-<!-- Frentes -->
-<section class="slide glow-bl" id="frentes" aria-label="Como atuamos">
+<!-- Hub de Soluções -->
+<section class="slide glow-tr" id="hub" aria-label="Hub de Soluções">
   <div class="inner">
-    <div class="headblock"><span class="eyebrow">03 — Como atuamos</span><h2 class="h2">Três frentes de atuação</h2></div>
-    <div class="grid c3">
-      <div class="card"><span class="num">01</span><h3 class="serif">Consultoria empresarial</h3><p class="small">Organizamos a casa para crescer com método.</p>
-        <ul><li>Gestão comercial e funil de vendas</li><li>Processos, cargos e atribuições</li><li>Indicadores e metas por área</li><li>Precificação e estrutura financeira</li></ul></div>
-      <div class="card"><span class="num" style="color:#2d7584">02</span><h3 class="serif">Consultoria em IA</h3><p class="small">Mapeamos onde a IA gera retorno e conduzimos a adoção junto com a equipe.</p>
-        <ul><li>Diagnóstico de oportunidades</li><li>Priorização por impacto e retorno</li><li>Escolha de ferramentas e integrações</li><li>Treinamento e acompanhamento</li></ul></div>
-      <div class="card hl"><span class="num">03</span><h3 class="serif">Desenvolvimento sob medida</h3><p class="small" style="color:var(--fg-2)">Ferramentas aplicadas a qualquer negócio, integradas ao que você já usa.</p>
-        <ul><li>Dashboards e BI em tempo real</li><li>CRMs, portais de gestão e sites</li><li>Agentes de IA no WhatsApp</li><li>Automação de processos</li></ul></div>
+    <div class="headblock"><span class="eyebrow">03 — Hub de Soluções</span><h2 class="h2">Seis soluções. Uma nova forma de <i>gerir a sua empresa</i></h2></div>
+    <div class="hub">
+      <div class="hub-img"><img src="img/p/hub.webp" alt="Hub de Soluções da Dedikar com os seis pilares ao redor da marca" width="1040" height="560"></div>
+      <div class="pillars">
+        <div class="card pillar"><span class="verb">Vender</span><h3>Dedikar Comercial</h3><p>Mais oportunidades, mais vendas: prospecção (Orion), atendimento no WhatsApp, CRM e agendamento.</p></div>
+        <div class="card pillar"><span class="verb">Recuperar</span><h3>Dedikar Reativa</h3><p>A próxima venda pode estar na carteira: cliente inativo, orçamento parado e contrato vencendo.</p></div>
+        <div class="card pillar"><span class="verb">Controlar</span><h3>Dedikar Gestão</h3><p>Menos achismo, mais controle: caixa, contas a pagar e receber e indicadores num painel.</p></div>
+        <div class="card pillar"><span class="verb">Automatizar</span><h3>Dedikar Intelligence</h3><p>Seu próprio departamento de IA: agentes, automações e governança de IA.</p></div>
+        <div class="card pillar"><span class="verb">Evoluir</span><h3>Transformação Inteligente</h3><p>Entender, planejar, implantar e acompanhar: a mesma equipe do diagnóstico à entrega.</p></div>
+        <div class="card pillar"><span class="verb">Desenvolver</span><h3>Dedikar Educação</h3><p>Gestão inteligente para escolas particulares: consultoria, captação, financeiro e IA.</p></div>
+      </div>
     </div>
   </div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
@@ -347,12 +370,12 @@ body.lock{overflow:hidden}
 <!-- Método -->
 <section class="slide glow-tr" id="metodo" aria-label="Como funciona">
   <div class="inner">
-    <div class="headblock"><span class="eyebrow">05 — Como funciona</span><h2 class="h2">Do diagnóstico à entrega, com a <i>mesma equipe</i></h2></div>
+    <div class="headblock"><span class="eyebrow">05 — Como funciona</span><h2 class="h2">Transformação Inteligente: do diagnóstico à entrega, com a <i>mesma equipe</i></h2></div>
     <div class="grid c4">
-      <div class="card step"><span class="n">1</span><h3>Diagnóstico gratuito</h3><p class="small">Uma reunião para mapear onde a operação perde tempo e dinheiro, com o valor em reais.</p></div>
-      <div class="card step" style="border-top-color:#2fb3c3"><span class="n">2</span><h3>Desenho</h3><p class="small">Proposta por escrito com escopo, prazo e investimento. Sem surpresa no meio do caminho.</p></div>
-      <div class="card step" style="border-top-color:#268d9a"><span class="n">3</span><h3>Implementação</h3><p class="small">Sistema, automações e agentes no ar, ligados às ferramentas que a empresa já usa, com a equipe treinada.</p></div>
-      <div class="card step" style="border-top-color:#1d6772"><span class="n">4</span><h3>Acompanhamento</h3><p class="small">Ajustes com o uso do dia a dia e indicadores no painel para medir o ganho mês a mês.</p></div>
+      <div class="card step"><span class="n">1</span><h3>Entender</h3><p class="small">Ouvimos a operação e mapeamos onde a empresa perde tempo, venda e dinheiro.</p></div>
+      <div class="card step" style="border-top-color:#2fb3c3"><span class="n">2</span><h3>Planejar</h3><p class="small">Prioridades claras e um plano possível, com escopo, prazo e investimento por escrito.</p></div>
+      <div class="card step" style="border-top-color:#268d9a"><span class="n">3</span><h3>Implantar</h3><p class="small">A mesma equipe coloca sistema, automações e agentes para rodar, ligados ao que a empresa já usa.</p></div>
+      <div class="card step" style="border-top-color:#1d6772"><span class="n">4</span><h3>Acompanhar</h3><p class="small">Medimos o resultado no painel e ajustamos a rota com a equipe usando no dia a dia.</p></div>
     </div>
   </div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
@@ -385,29 +408,99 @@ body.lock{overflow:hidden}
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
+<!-- Dedikar Intelligence -->
+<section class="slide alt" id="intelligence" aria-label="Dedikar Intelligence e governança de IA">
+  <div class="inner">
+    <div class="headblock"><span class="eyebrow">07 — Dedikar Intelligence</span><h2 class="h2">Seu próprio departamento de IA, <i>sob controle e dando resultado</i></h2><p class="body">A sua equipe já usa IA, cada um do seu jeito. A Dedikar Intelligence organiza esse uso com governança e coloca a IA para trabalhar com agentes e automações, com acompanhamento todo mês pelo Método Intelligence 360.</p></div>
+    <div class="grid c6">
+      <div class="card step"><span class="n">1</span><h3>Diagnóstico de maturidade</h3><p class="small">Nota de 1 a 5 por dimensão, refeita a cada trimestre.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Governança</h3><p class="small">Inventário de IA, política de uso, mapa de dados e riscos com dono e prazo.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Estratégia e plano</h3><p class="small">Oportunidades por retorno e plano de 90 dias aprovado pela direção.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Agentes e automações</h3><p class="small">Implantação e operação com aprovação humana no que importa.</p></div>
+      <div class="card step"><span class="n">5</span><h3>Capacitação</h3><p class="small">Treinamento por área e canal de dúvidas com a agente Aira.</p></div>
+      <div class="card step"><span class="n">6</span><h3>Monitoramento</h3><p class="small">Comitê de IA, relatório mensal e Central de Governança atualizada.</p></div>
+    </div>
+    <div class="refs"><span>NIST AI RMF</span><span>ISO/IEC 42001</span><span>LGPD</span><span>Política de uso de IA</span><span>Inventário e riscos</span><span>Fiscal automático dos agentes</span></div>
+    <p class="small" style="color:var(--fg-3)">Normas usadas como referência do método e da nota de maturidade, em versão proporcional ao porte da empresa. Não é certificação nem parecer jurídico.</p>
+  </div>
+  <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
+</section>
+
+<!-- Projeto: Central de Governança -->
+<section class="slide glow-bl" id="central-governanca" aria-label="Central de Governança de IA">
+  <div class="inner proj">
+    <div class="proj-txt">
+      <span class="eyebrow">07 — Dedikar Intelligence</span>
+      <span class="label">Dedikar Intelligence · MVP em operação na própria Dedikar</span>
+      <h2 class="h2">Central de <i>Governança de IA</i></h2>
+      <p class="body">O MVP já roda dentro do Dedikar CRM, com os dados reais da própria Dedikar: o primeiro case da Intelligence, com a evolução registrada passo a passo.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Maturidade em IA de 2,3 para 2,7 na primeira semana; meta 4,0 em 31/01</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Inventário de IA, 20 agentes cadastrados e riscos com dono e prazo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Fiscal automático que confere as mensagens dos agentes e avisa</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Radar regulatório: marco legal de IA, família ISO/IEC 42001 e LGPD</li>
+      </ul>
+    </div>
+    <div class="gallery" data-gallery="Central de Governança de IA">
+      <button type="button" class="g-main"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span></span></div><img alt="" width="1440" height="900"></div></button>
+      <div class="g-thumbs">
+        <button type="button" data-src="img/p/gov-visao.webp" data-cap="Visão geral: maturidade, inventário, riscos, agentes e custos da própria Dedikar"><img src="img/p/gov-visao.webp" alt="Visão geral da Central de Governança" loading="lazy"></button>
+        <button type="button" data-src="img/p/gov-metodo.webp" data-cap="Método Intelligence 360: as seis frentes e a situação de cada uma"><img src="img/p/gov-metodo.webp" alt="Método Intelligence 360" loading="lazy"></button>
+        <button type="button" data-src="img/p/gov-inventario.webp" data-cap="Inventário de IA: cada ferramenta, o dado que entra e o risco"><img src="img/p/gov-inventario.webp" alt="Inventário de IA" loading="lazy"></button>
+        <button type="button" data-src="img/p/gov-radar.webp" data-cap="Radar regulatório: marco legal de IA, ISO/IEC 42001 e LGPD"><img src="img/p/gov-radar.webp" alt="Radar regulatório" loading="lazy"></button>
+        <button type="button" data-src="img/p/gov-maturidade.webp" data-cap="Plano de maturidade com prazos, dono e situação de cada ação"><img src="img/p/gov-maturidade.webp" alt="Plano de maturidade" loading="lazy"></button>
+        <button type="button" data-src="img/p/gov-agentes.webp" data-cap="Agentes e fiscal: cadastro dos agentes e linha do tempo do fiscal"><img src="img/p/gov-agentes.webp" alt="Agentes e fiscal" loading="lazy"></button>
+        <button type="button" data-src="img/p/gov-riscos.webp" data-cap="Riscos abertos, cada um com nível, prazo e situação"><img src="img/p/gov-riscos.webp" alt="Riscos de IA" loading="lazy"></button>
+      </div>
+      <p class="g-cap"></p>
+    </div>
+  </div>
+  <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
+</section>
+
 <!-- Produtos -->
 <section class="slide glow-tr" id="produtos" aria-label="Produtos próprios">
   <div class="inner">
-    <div class="headblock"><span class="eyebrow">07 — Produtos e serviços</span><h2 class="h2">O que já está <i>rodando</i></h2></div>
+    <div class="headblock"><span class="eyebrow">08 — Produtos e serviços</span><h2 class="h2">O que já está <i>rodando</i></h2></div>
     <div class="grid c4">
-      <div class="card hl"><span class="tag">Plataforma SaaS</span><h3 class="serif">Dedikar CRM</h3><p class="small" style="color:var(--fg-2)">CRM conversacional para qualquer segmento: funis, WhatsApp, agentes 24h, precificador e relatórios.</p></div>
-      <div class="card"><span class="tag">Prospecção</span><h3 class="serif">Orion</h3><p class="small">Empresas novas todo dia, decisor apontado e cadência por e-mail, WhatsApp, Instagram e LinkedIn.</p></div>
-      <div class="card"><span class="tag new">Novo</span><h3 class="serif">Dedikar Claw</h3><p class="small">Equipe de agentes de IA instalada no servidor da empresa, comandada por voz, WhatsApp e Telegram.</p></div>
-      <div class="card"><span class="tag">Locadoras</span><h3 class="serif">Receita Recuperada</h3><p class="small">Atendimento 24h, CRM, site de reservas, vistoria digital e cobrança automática para locadoras.</p></div>
-      <div class="card"><span class="tag">Locadoras</span><h3 class="serif">Dedikar Fleet</h3><p class="small">Sistema de gestão da locadora: reservas, contratos, frota, comercial e financeiro conversando entre si.</p></div>
-      <div class="card"><span class="tag">Locação B2B</span><h3 class="serif">Frota Corporativa</h3><p class="small">Contratos anuais com empresas: clientes, carros, vencimentos, manutenção e multas sem planilha.</p></div>
-      <div class="card"><span class="tag">Painéis</span><h3 class="serif">Gestão e financeiro</h3><p class="small">Caixa projetado, DRE, frota e auditoria cruzando os relatórios do sistema que a empresa já usa.</p></div>
-      <div class="card"><span class="tag">Módulo</span><h3 class="serif">Agendamento automático</h3><p class="small">O lead escolhe o dia, recebe o convite com Meet, boas-vindas e lembretes; o vendedor recebe o resumo.</p></div>
+      <div class="card hl"><span class="tag">Comercial</span><h3 class="serif">Dedikar CRM</h3><p class="small" style="color:var(--fg-2)">CRM conversacional para qualquer segmento: funis, WhatsApp, agentes 24h, precificador e relatórios.</p></div>
+      <div class="card"><span class="tag">Comercial</span><h3 class="serif">Orion</h3><p class="small">Prospecção: empresas novas todo dia, decisor apontado e cadência em vários canais.</p></div>
+      <div class="card"><span class="tag new">Novo · Reativa</span><h3 class="serif">Dedikar Reativa</h3><p class="small">Encontra na carteira quem pode comprar de novo e manda a mensagem certa no WhatsApp da empresa.</p></div>
+      <div class="card"><span class="tag new">Novo · Intelligence</span><h3 class="serif">Dedikar Intelligence</h3><p class="small">Departamento de IA terceirizado com governança, agentes e automações, e Central de Governança.</p></div>
+      <div class="card"><span class="tag">Intelligence</span><h3 class="serif">Dedikar Claw</h3><p class="small">Equipe de agentes de IA instalada no servidor da empresa, comandada por voz, WhatsApp e Telegram.</p></div>
+      <div class="card"><span class="tag">Gestão</span><h3 class="serif">Painéis de gestão</h3><p class="small">Caixa projetado, contas, DRE, frota e auditoria cruzando os relatórios do sistema atual.</p></div>
+      <div class="card"><span class="tag">Locadoras</span><h3 class="serif">Receita Recuperada</h3><p class="small">Atendimento 24h, CRM, site de reservas e rentabilidade por carro para locadoras.</p></div>
+      <div class="card"><span class="tag">Educação</span><h3 class="serif">Dedikar Educação</h3><p class="small">Consultoria, captação, financeiro e IA no atendimento para escolas particulares.</p></div>
     </div>
   </div>
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
 
+<!-- Dedikar Reativa -->
+<section class="slide glow-tr" id="reativa" aria-label="Dedikar Reativa">
+  <div class="inner proj">
+    <div class="proj-txt">
+      <span class="eyebrow">09 — Dedikar Reativa</span>
+      <span class="label">Produto Dedikar · em lançamento</span>
+      <h2 class="h2">Sua próxima venda pode estar na sua <i>carteira de clientes</i></h2>
+      <p class="body">A Reativa identifica clientes inativos, orçamentos esquecidos e contratos vencendo, e manda a mensagem certa pelo WhatsApp da própria empresa.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Manutenção vencida, orçamento parado e contrato terminando no radar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Mensagem pronta para aprovar antes de sair</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Começa por climatização e serve oficinas e outros segmentos com carteira</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pronta para usar, sem projeto de implantação</li>
+      </ul>
+    </div>
+    <div class="hub-img"><img src="img/p/reativa.webp" alt="Simulação da Reativa com oportunidades na carteira de uma empresa fictícia" width="1080" height="610"></div>
+  </div>
+  <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
+</section>
+
 <!-- Locadoras: Receita Recuperada -->
 <section class="slide alt" id="locadoras" aria-label="Solução para locadoras">
   <div class="inner">
-    <div class="headblock"><span class="eyebrow">08 — Locadoras de carros e motos</span><h2 class="h2">A receita que escapa todo mês, <i>de volta ao caixa</i></h2><p class="body">Os cinco vazamentos de quase toda locadora. Nenhum aparece no extrato, por isso ninguém mede. No diagnóstico, fazemos a conta em reais.</p></div>
+    <div class="headblock"><span class="eyebrow">10 — Locadoras de carros e motos</span><h2 class="h2">A receita que escapa todo mês, <i>de volta ao caixa</i></h2><p class="body">Os cinco vazamentos de quase toda locadora. Nenhum aparece no extrato, por isso ninguém mede. No diagnóstico, fazemos a conta em reais.</p></div>
     <div class="grid c5">
       <div class="card leak"><span class="num">01</span><h3>Reserva sem resposta</h3><p class="small">O cliente pergunta à noite ou no fim de semana e aluga com o concorrente.</p></div>
       <div class="card leak"><span class="num">02</span><h3>Multa não repassada</h3><p class="small">O prazo de indicação do condutor passa e a multa fica para a locadora.</p></div>
@@ -433,7 +526,7 @@ body.lock{overflow:hidden}
 <section class="slide glow-tr" id="portal-gestao" aria-label="Projeto: plataforma de gestão da locadora">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Locadora de veículos · em operação</span>
       <h2 class="h2">Plataforma de gestão da <i>locadora</i></h2>
       <p class="body">Não é protótipo: roda hoje numa locadora com duas empresas. Um login só, e cada pessoa vê os painéis liberados para ela.</p>
@@ -466,7 +559,7 @@ body.lock{overflow:hidden}
 <section class="slide alt" id="locadora-crm" aria-label="Projeto: CRM da locadora">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Locadora de veículos · em operação</span>
       <h2 class="h2">Do lead à reserva paga, <i>no mesmo lugar</i></h2>
       <p class="body">O CRM da locadora com atendimento automático no WhatsApp: ninguém fica sem resposta, nem de madrugada.</p>
@@ -496,7 +589,7 @@ body.lock{overflow:hidden}
 <section class="slide glow-bl" id="locadora-site" aria-label="Projeto: site da locadora">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Locadora de veículos · em operação</span>
       <h2 class="h2">Um site que <i>reserva sozinho</i></h2>
       <p class="body">Reserva em quatro passos (local e datas, carro, proteção e pagamento) com o valor final atualizado a cada escolha, a qualquer hora do dia.</p>
@@ -519,7 +612,7 @@ body.lock{overflow:hidden}
 <section class="slide glow-tr" id="site-dedikar" aria-label="Projeto: site da Dedikar IA">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">dedikaria.com.br</span>
       <h2 class="h2">Site da <i>Dedikar IA</i></h2>
       <p class="body">Site que gera diagnóstico agendado: o visitante vê os agentes trabalhando, conhece os projetos tela por tela e escolhe o dia da reunião.</p>
@@ -542,7 +635,7 @@ body.lock{overflow:hidden}
 <section class="slide alt" id="fleet" aria-label="Projeto: Dedikar Fleet">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Produto Dedikar · protótipo funcional</span>
       <h2 class="h2">Dedikar <i>Fleet</i></h2>
       <p class="body">A locadora inteira em um sistema: reservas, contratos, frota, comercial e financeiro conversando entre si, com acesso por perfil e segundo fator de login.</p>
@@ -571,7 +664,7 @@ body.lock{overflow:hidden}
 <section class="slide glow-bl" id="frota-corporativa" aria-label="Projeto: Frota corporativa">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Locação corporativa · contratos anuais</span>
       <h2 class="h2">Frota <i>corporativa</i></h2>
       <p class="body">Plataforma para locadora que trabalha só com contratos anuais para empresas, substituindo as planilhas por uma gestão 100% no sistema.</p>
@@ -599,7 +692,7 @@ body.lock{overflow:hidden}
 <section class="slide glow-tr" id="orion" aria-label="Projeto: Orion">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Produto Dedikar · prospecção</span>
       <h2 class="h2">Orion, prospecção <i>inteligente</i></h2>
       <p class="body">Encontra as empresas certas, confirma quem decide e conduz a conversa até virar negócio no CRM.</p>
@@ -628,7 +721,7 @@ body.lock{overflow:hidden}
 <section class="slide alt" id="dedikar-crm" aria-label="Projeto: Dedikar CRM">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Produto Dedikar · plataforma SaaS</span>
       <h2 class="h2">Dedikar CRM, agora <i>conversacional</i></h2>
       <p class="body">O CRM que a própria Dedikar usa e que é montado para o processo de cada cliente: vendas, preço e follow-up no mesmo lugar, com agentes atendendo 24h.</p>
@@ -657,7 +750,7 @@ body.lock{overflow:hidden}
 <section class="slide glow-bl" id="pousada" aria-label="Projeto: pousada">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Hotelaria · pousada em operação</span>
       <h2 class="h2">Financeiro e CRM da <i>pousada</i></h2>
       <p class="body">A pousada usava três sistemas que mexiam em reserva e não tinha projeção de caixa confiável. O painel separou o que entrou no caixa do que já é receita.</p>
@@ -681,11 +774,40 @@ body.lock{overflow:hidden}
   <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
 </section>
 
+<!-- Projeto: Central Contábil -->
+<section class="slide alt" id="central-contabil" aria-label="Central Contábil">
+  <div class="inner proj">
+    <div class="proj-txt">
+      <span class="eyebrow">11 — Projetos realizados</span>
+      <span class="label">Contabilidade · protótipo em validação com escritório parceiro</span>
+      <h2 class="h2">Central <i>Contábil</i></h2>
+      <p class="body">O escritório de contabilidade inteiro num painel: carteira, fechamento, documentos, guias e cenários fiscais, nascido com um escritório parceiro.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Cadastro de cliente pelo CNPJ, com o imposto de cada atividade no Simples</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Checklist de documentos com cobrança automática por WhatsApp e e-mail</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Cenários fiscais com memória de cálculo e a reforma tributária</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Societário, imposto de renda e relatórios no mesmo lugar</li>
+      </ul>
+    </div>
+    <div class="gallery" data-gallery="Central Contábil">
+      <button type="button" class="g-main"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span></span></div><img alt="" width="1440" height="900"></div></button>
+      <div class="g-thumbs">
+        <button type="button" data-src="img/p/cont-painel.webp" data-cap="Painel do escritório: carteira, fechamentos, bloqueios e o que precisa de você (dados fictícios)"><img src="img/p/cont-painel.webp" alt="Painel do escritório" loading="lazy"></button>
+        <button type="button" data-src="img/p/cont-docs.webp" data-cap="Documentos do cliente: checklist do mês e cobrança do que falta (dados fictícios)"><img src="img/p/cont-docs.webp" alt="Documentos do cliente" loading="lazy"></button>
+        <button type="button" data-src="img/p/cont-cenarios.webp" data-cap="Cenários fiscais com memória de cálculo (valores fictícios)"><img src="img/p/cont-cenarios.webp" alt="Cenários fiscais" loading="lazy"></button>
+        <button type="button" data-src="img/p/cont-cnpj.webp" data-cap="Novo cliente pelo CNPJ, com atividades e imposto no Simples"><img src="img/p/cont-cnpj.webp" alt="Novo cliente por CNPJ" loading="lazy"></button>
+      </div>
+      <p class="g-cap"></p>
+    </div>
+  </div>
+  <div class="foot"><span>DEDIKAR IA</span><span class="pg"></span></div>
+</section>
+
 <!-- Projeto: grupo de planos e serviços -->
 <section class="slide glow-tr" id="case-grupo" aria-label="Projeto: grupo de planos e serviços">
   <div class="inner proj">
     <div class="proj-txt">
-      <span class="eyebrow">09 — Projetos realizados</span>
+      <span class="eyebrow">11 — Projetos realizados</span>
       <span class="label">Planos e serviços · operação multiárea</span>
       <h2 class="h2">Grupo de planos e <i>serviços</i></h2>
       <p class="body">Comercial, pós-venda, RH e DP na mesma tela, com IA reduzindo tarefas manuais e dando visibilidade às lideranças.</p>
@@ -711,7 +833,7 @@ body.lock{overflow:hidden}
 <!-- Outros projetos -->
 <section class="slide alt" id="outros-projetos" aria-label="Outros projetos">
   <div class="inner">
-    <div class="headblock"><span class="eyebrow">09 — Projetos realizados</span><h2 class="h2">Outros projetos em diferentes segmentos</h2></div>
+    <div class="headblock"><span class="eyebrow">11 — Projetos realizados</span><h2 class="h2">Outros projetos em diferentes segmentos</h2></div>
     <div class="grid c4">
       <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="label">Vendas</span><h3>Agendamento automático</h3><p class="small">Lead escolhe o dia, recebe convite com Meet, pré-diagnóstico por e-mail e lembretes; o vendedor recebe o resumo.</p></div>
       <div class="card"><button type="button" class="mini-shot lb-one" data-src="img/p/flat.webp" data-cap="Painel de aluguel por temporada (dados de exemplo)"><img src="img/p/flat.webp" alt="Painel de aluguel por temporada" loading="lazy"></button><span class="label">Aluguel por temporada</span><h3>Flat na praia</h3><p class="small">Reservas, hóspedes e preços num painel, com o calendário do Airbnb e agente no WhatsApp.</p></div>
@@ -725,7 +847,7 @@ body.lock{overflow:hidden}
 <!-- Para quem -->
 <section class="slide glow-bl" id="para-quem" aria-label="Para quem">
   <div class="inner">
-    <div class="headblock"><span class="eyebrow">10 — Para quem</span><h2 class="h2">Do pequeno negócio à grande operação</h2></div>
+    <div class="headblock"><span class="eyebrow">12 — Para quem</span><h2 class="h2">Do pequeno negócio à grande operação</h2></div>
     <div class="grid c3">
       <div class="card"><h3 class="serif">Pequenas empresas</h3><p class="small">Organize a casa: painel com os números essenciais, atendimento automático no WhatsApp e fim das planilhas manuais.</p></div>
       <div class="card" style="border-color:var(--accent-line)"><h3 class="serif">Médias empresas</h3><p class="small">Cresça sem inchar a equipe: sistemas integrados, automação entre áreas e indicadores por setor e gestor.</p></div>
@@ -742,7 +864,7 @@ body.lock{overflow:hidden}
   <div class="inner about">
     <div class="portrait" style="background:#fff"><img src="img/dedikar-logo-512.png" alt="Dedikar IA" width="520" height="660" style="object-fit:contain;padding:18%;box-sizing:border-box"></div>
     <div class="headblock">
-      <span class="eyebrow">11 — Quem somos</span>
+      <span class="eyebrow">13 — Quem somos</span>
       <h2>Dedikar IA</h2>
       <span class="label" style="font-size:clamp(13px,1.2vw,18px)">Consultoria em gestão e IA aplicada · Recife/PE</span>
       <p class="body">Unimos mais de 20 anos de experiência em gestão de operações e equipes comerciais à tecnologia: diagnóstico, sistemas sob medida, agentes de IA e acompanhamento de resultado. IA dentro da empresa de forma prática, mensurável e com os pés no chão.</p>
@@ -757,7 +879,7 @@ body.lock{overflow:hidden}
     <div class="headblock">
       <div class="logo" style="width:clamp(64px,5vw,92px)"><img src="img/logo-dedikar.png" alt="Logo Dedikar IA" width="92" height="92"></div>
       <h2>Vamos conversar sobre a <i>sua empresa?</i></h2>
-      <p class="body">O próximo passo é um diagnóstico: entendemos a sua operação e mostramos onde a IA gera retorno de verdade.</p>
+      <p class="body">O próximo passo é uma apresentação comercial de 15 minutos com a nossa equipe. Para uma análise aprofundada, o Diagnóstico Transformação Inteligente, de 45 minutos, com plano de ação.</p>
     </div>
     <div class="grid">
       <div class="card ccard"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></span><div><span class="label">Site</span><b>dedikaria.com.br</b></div></div>
@@ -777,7 +899,7 @@ body.lock{overflow:hidden}
 <nav class="dots" id="dots" aria-label="Slides"></nav>
 <div class="ctrl" aria-label="Navegação da apresentação">
   <button type="button" id="prev" aria-label="Slide anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <span id="count">01 / 24</span>
+  <span id="count">01 / 28</span>
   <button type="button" id="next" aria-label="Próximo slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 
