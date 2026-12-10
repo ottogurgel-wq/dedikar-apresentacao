@@ -150,6 +150,62 @@ p,ul{margin:0}
 #intelligence .small{font-size:clamp(12.5px,min(1vw,1.7vh),15px);line-height:1.4}
 #reativa .checks li{padding:8px 0}
 .hub{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+/* ===== Padrão premium + dashboard dinâmico (dez/2026) ===== */
+@property --ring{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ringspin{to{--ring:360deg}}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .28s ease;
+  background:conic-gradient(from var(--ring),transparent 0 62%,rgba(56,217,236,.95) 80%,rgba(180,140,255,.9) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (hover:hover){
+  .card:hover::after{opacity:1;animation:ringspin 2.4s linear infinite}
+  .js .slide.on .card.rv:hover,.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(0,0,0,.6),0 0 0 1px rgba(56,217,236,.18)}
+}
+.js .slide.on .rv.done{transition:opacity .3s,transform .28s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s,box-shadow .28s}
+/* selos mono como no site */
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badges span{font-family:var(--mono);font-size:clamp(10.5px,.85vw,12px);letter-spacing:.14em;text-transform:uppercase;color:#9fd9e2;border:1px solid rgba(56,217,236,.25);border-radius:6px;padding:5px 9px;background:rgba(56,217,236,.05)}
+/* números do herói */
+.kpis{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,48px)}
+.kpis div{display:flex;flex-direction:column;gap:2px}
+.kpis b{font-family:var(--display);font-weight:600;font-size:clamp(26px,min(3vw,5vh),46px);line-height:1;color:var(--fg-hi)}
+.kpis span{font-size:clamp(12px,.95vw,14px);color:var(--fg-3)}
+/* faixa marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:12px 0;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;gap:42px;width:max-content;animation:marq 38s linear infinite}
+.marq-track span{font-family:var(--mono);font-size:clamp(11px,.9vw,13px);letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3);white-space:nowrap}
+.marq-track span::before{content:"◆";color:var(--accent);margin-right:42px;font-size:.7em}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* status vivo */
+.live{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7be3a6}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ecf8e;box-shadow:0 0 0 0 rgba(62,207,142,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}100%{box-shadow:0 0 0 10px rgba(62,207,142,0)}}
+/* trilha de maturidade */
+.track{display:flex;flex-direction:column;gap:10px;padding:clamp(12px,1.4vw,18px);border:1px solid var(--line);border-radius:16px;background:rgba(18,20,28,.7)}
+.track-bar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.track-bar i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#38d9ec,#7aa2ff,#b48cff);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.22,1,.36,1) .3s}
+.slide.on .track-bar i{transform:scaleX(1)}
+.track-pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.track-pts div{display:flex;flex-direction:column}
+.track-pts b{font-family:var(--display);font-size:clamp(22px,min(2.2vw,3.8vh),34px);line-height:1;color:var(--fg-hi)}
+.track-pts b.goal{color:transparent;background:var(--grad);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.track-pts span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+/* botões como no site */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.btn.pri{background:var(--accent);color:#061015}
+.btn.vivid{background:linear-gradient(110deg,#7aa2ff,#b48cff 55%,#e08cff);background-size:180% 100%;color:#fff;box-shadow:0 10px 30px rgba(122,162,255,.28);animation:vivid 6s ease-in-out infinite}
+@keyframes vivid{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(56,217,236,.3)}
+#capa{gap:clamp(12px,2vh,34px)}
+#capa .cover h1,.cover h1{font-size:clamp(60px,min(11vw,18vh),190px)}
+#capa .tagline{font-size:clamp(18px,min(2.1vw,3.6vh),34px)}
+#agentes .agent img{width:clamp(48px,4.2vw,72px)}
+#agentes .inner{gap:clamp(12px,2vh,26px)}
+#central-governanca .checks li{padding:clamp(6px,1vh,12px) 0}
+#central-governanca .track{gap:8px}
+#capa .cover-bot{padding-top:clamp(10px,1.8vh,22px)}
+#capa .marq{padding:9px 0}
+/* ===== fim premium ===== */
 /* 6 método */
 .step{border-top:4px solid var(--accent)}
 .step .n{font-family:var(--display);font-size:clamp(44px,min(4.4vw,7.5vh),72px);font-weight:700;line-height:1;color:var(--accent)}
@@ -292,9 +348,12 @@ body.lock{overflow:hidden}
     <span class="eyebrow">Consultoria &amp; IA aplicada</span>
   </div>
   <div style="display:flex;flex-direction:column;gap:clamp(18px,3vh,34px)">
+    <div class="badges"><span>Hub de Soluções</span><span>Tecnologia própria</span><span>IA com governança</span></div>
     <h1>Dedikar <span class="ia">IA</span></h1>
-    <p class="tagline">Venda mais. Reduza custos. <span class="grad">Recupere seu tempo.</span> Seis soluções para uma nova forma de gerir a sua empresa, com tecnologia própria, agentes de IA e gestão de verdade.</p>
+    <p class="tagline">Venda mais. Reduza custos. <span class="grad">Recupere seu tempo.</span> Sistemas inteligentes para a sua empresa crescer com eficiência: seis soluções, do comercial à governança de IA, com tecnologia própria e a mesma equipe da estratégia à operação.</p>
+    <div class="kpis"><div><b data-count="6">6</b><span>soluções, um só parceiro</span></div><div><b>1</b><span>mesma equipe, da estratégia à operação</span></div><div><b>24/7</b><span>agentes de IA com regra e governança</span></div></div>
   </div>
+  <div class="marq" aria-hidden="true"><div class="marq-track"><span>Dedikar Comercial</span><span>Dedikar Reativa</span><span>Dedikar Gestão</span><span>Dedikar Intelligence</span><span>Governança de IA</span><span>Transformação Inteligente</span><span>Dedikar Educação</span><span>Agentes 24/7</span><span>Orion · prospecção</span><span>Dedikar CRM</span><span>Central de Governança</span><span>Dedikar Comercial</span><span>Dedikar Reativa</span><span>Dedikar Gestão</span><span>Dedikar Intelligence</span><span>Governança de IA</span><span>Transformação Inteligente</span><span>Dedikar Educação</span><span>Agentes 24/7</span><span>Orion · prospecção</span><span>Dedikar CRM</span><span>Central de Governança</span></div></div>
   <div class="cover-bot">
     <span>Comercial · Reativa · Gestão · Intelligence · Transformação · Educação</span>
     <span class="hint">Use <kbd>←</kbd> <kbd>→</kbd> ou role a página</span>
@@ -396,12 +455,12 @@ body.lock{overflow:hidden}
   <div class="inner">
     <div class="headblock"><span class="eyebrow">06 — Agentes de IA · Dedikar Claw</span><h2 class="h2">Na Dedikar, parte da equipe <i>é de agentes</i></h2><p class="body">Cada agente tem uma função, regras claras e um responsável humano. É a mesma estrutura que instalamos na sua empresa, no seu servidor, com os agentes que fizerem sentido para a sua operação.</p></div>
     <div class="grid c3">
-      <div class="card agent"><img src="img/p/agente-chefa.webp" alt="Agente Chefa" width="84" height="84" loading="lazy"><div class="who"><span class="role">Agente central</span><h3>Chefa</h3><p class="small">Recebe os pedidos por voz ou texto, distribui para a equipe de agentes e traz o retorno.</p></div></div>
-      <div class="card agent"><img src="img/p/agente-zoe.webp" alt="Agente Zoe" width="84" height="84" loading="lazy"><div class="who"><span class="role">Vendas · SDR</span><h3>Zoe</h3><p class="small">Atende todo lead em 1 minuto no WhatsApp, qualifica e agenda a demonstração.</p></div></div>
-      <div class="card agent"><img src="img/p/agente-vera.webp" alt="Agente Vera" width="84" height="84" loading="lazy"><div class="who"><span class="role">Diagnóstico</span><h3>Vera</h3><p class="small">Diagnostica a empresa e entrega o relatório com nota e plano de 30, 60 e 90 dias.</p></div></div>
-      <div class="card agent"><img src="img/p/agente-olga.webp" alt="Agente Olga" width="84" height="84" loading="lazy"><div class="who"><span class="role">Marketing e agenda</span><h3>Olga</h3><p class="small">Prepara os posts para aprovação, organiza a agenda e cuida dos e-mails.</p></div></div>
-      <div class="card agent"><img src="img/p/agente-orion.webp" alt="Agente Orion" width="84" height="84" loading="lazy"><div class="who"><span class="role">Financeiro e faturamento</span><h3>Orion</h3><p class="small">Acompanha o caixa e as cobranças e avisa o que pede atenção.</p></div></div>
-      <div class="card agent"><img src="img/p/agente-bonitao.webp" alt="Agente Bonitão" width="84" height="84" loading="lazy"><div class="who"><span class="role">Braço direito</span><h3>Bonitão</h3><p class="small">Cuida das tarefas do dia a dia e coordena os subagentes de projetos.</p></div></div>
+      <div class="card agent"><img src="img/p/agente-chefa.webp" alt="Agente Chefa" width="84" height="84" loading="lazy"><div class="who"><span class="live">online</span><span class="role">Agente central</span><h3>Chefa</h3><p class="small">Recebe os pedidos por voz ou texto, distribui para a equipe de agentes e traz o retorno.</p></div></div>
+      <div class="card agent"><img src="img/p/agente-zoe.webp" alt="Agente Zoe" width="84" height="84" loading="lazy"><div class="who"><span class="live">online</span><span class="role">Vendas · SDR</span><h3>Zoe</h3><p class="small">Atende todo lead em 1 minuto no WhatsApp, qualifica e agenda a demonstração.</p></div></div>
+      <div class="card agent"><img src="img/p/agente-vera.webp" alt="Agente Vera" width="84" height="84" loading="lazy"><div class="who"><span class="live">online</span><span class="role">Diagnóstico</span><h3>Vera</h3><p class="small">Diagnostica a empresa e entrega o relatório com nota e plano de 30, 60 e 90 dias.</p></div></div>
+      <div class="card agent"><img src="img/p/agente-olga.webp" alt="Agente Olga" width="84" height="84" loading="lazy"><div class="who"><span class="live">online</span><span class="role">Marketing e agenda</span><h3>Olga</h3><p class="small">Prepara os posts para aprovação, organiza a agenda e cuida dos e-mails.</p></div></div>
+      <div class="card agent"><img src="img/p/agente-orion.webp" alt="Agente Orion" width="84" height="84" loading="lazy"><div class="who"><span class="live">online</span><span class="role">Financeiro e faturamento</span><h3>Orion</h3><p class="small">Acompanha o caixa e as cobranças e avisa o que pede atenção.</p></div></div>
+      <div class="card agent"><img src="img/p/agente-bonitao.webp" alt="Agente Bonitão" width="84" height="84" loading="lazy"><div class="who"><span class="live">online</span><span class="role">Braço direito</span><h3>Bonitão</h3><p class="small">Cuida das tarefas do dia a dia e coordena os subagentes de projetos.</p></div></div>
     </div>
     <p class="body" style="color:#c9cad2">Comandados pelo WhatsApp, Telegram, voz ou painel, e ligados ao CRM. <span class="grad">A IA executa; quem decide é o dono.</span></p>
   </div>
@@ -411,7 +470,7 @@ body.lock{overflow:hidden}
 <!-- Dedikar Intelligence -->
 <section class="slide alt" id="intelligence" aria-label="Dedikar Intelligence e governança de IA">
   <div class="inner">
-    <div class="headblock"><span class="eyebrow">07 — Dedikar Intelligence</span><h2 class="h2">Seu próprio departamento de IA, <i>sob controle e dando resultado</i></h2><p class="body">A sua equipe já usa IA, cada um do seu jeito. A Dedikar Intelligence organiza esse uso com governança e coloca a IA para trabalhar com agentes e automações, com acompanhamento todo mês pelo Método Intelligence 360.</p></div>
+    <div class="headblock"><span class="eyebrow">07 — Dedikar Intelligence</span><h2 class="h2">A IA já entrou na sua empresa. <i>Quem está governando?</i></h2><p class="body">Quando cada pessoa usa a IA que quer, com o dado que quer, o risco cresce sem ninguém ver. A Dedikar Intelligence é o seu departamento de IA: organiza o uso com governança e coloca a IA para dar resultado, com o Método Intelligence 360 rodando todo mês.</p></div>
     <div class="grid c6">
       <div class="card step"><span class="n">1</span><h3>Diagnóstico de maturidade</h3><p class="small">Nota de 1 a 5 por dimensão, refeita a cada trimestre.</p></div>
       <div class="card step"><span class="n">2</span><h3>Governança</h3><p class="small">Inventário de IA, política de uso, mapa de dados e riscos com dono e prazo.</p></div>
@@ -434,8 +493,8 @@ body.lock{overflow:hidden}
       <span class="label">Dedikar Intelligence · MVP em operação na própria Dedikar</span>
       <h2 class="h2">Central de <i>Governança de IA</i></h2>
       <p class="body">O MVP já roda dentro do Dedikar CRM, com os dados reais da própria Dedikar: o primeiro case da Intelligence, com a evolução registrada passo a passo.</p>
+      <div class="track"><span class="live">Central no ar · dados reais da Dedikar</span><div class="track-bar"><i></i></div><div class="track-pts"><div><b data-count="2,3">2,3</b><span>Diagnóstico 07/12</span></div><div><b data-count="2,7">2,7</b><span>Hoje</span></div><div><b class="goal">4,0</b><span>Meta 31/01</span></div><div><b class="goal">4,5</b><span>Meta 30/04</span></div></div></div>
       <ul class="checks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Maturidade em IA de 2,3 para 2,7 na primeira semana; meta 4,0 em 31/01</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Inventário de IA, 20 agentes cadastrados e riscos com dono e prazo</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Fiscal automático que confere as mensagens dos agentes e avisa</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Radar regulatório: marco legal de IA, família ISO/IEC 42001 e LGPD</li>
@@ -880,6 +939,7 @@ body.lock{overflow:hidden}
       <div class="logo" style="width:clamp(64px,5vw,92px)"><img src="img/logo-dedikar.png" alt="Logo Dedikar IA" width="92" height="92"></div>
       <h2>Vamos conversar sobre a <i>sua empresa?</i></h2>
       <p class="body">O próximo passo é uma apresentação comercial de 15 minutos com a nossa equipe. Para uma análise aprofundada, o Diagnóstico Transformação Inteligente, de 45 minutos, com plano de ação.</p>
+      <div class="btns"><a class="btn pri" href="https://dedikaria.com.br/#contato" target="_blank" rel="noopener">Agendar apresentação de 15 minutos →</a><a class="btn vivid" href="https://dedikaria.com.br/#solucoes" target="_blank" rel="noopener">Conhecer o Hub de Soluções</a></div>
     </div>
     <div class="grid">
       <div class="card ccard"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></span><div><span class="label">Site</span><b>dedikaria.com.br</b></div></div>
@@ -1054,6 +1114,18 @@ function quadro(){
   requestAnimationFrame(quadro);
 }
 if(camadas.length)requestAnimationFrame(quadro);
+})();
+
+/* premium: números que contam e fim do atraso de entrada */
+(function(){
+  const fmt=(v,dec)=>v.toFixed(dec).replace('.',',');
+  const run=el=>{const raw=el.dataset.count;const dec=(raw.split(',')[1]||'').length;const to=parseFloat(raw.replace(',','.'));const t0=performance.now();const d=1100;
+    const step=t=>{const k=Math.min(1,(t-t0)/d);const e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,dec);if(k<1)requestAnimationFrame(step);else el.textContent=raw;};requestAnimationFrame(step);};
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;io2.unobserve(s);
+    if(!red) s.querySelectorAll('[data-count]').forEach(run);
+    setTimeout(()=>s.querySelectorAll('.rv').forEach(x=>{x.style.transitionDelay='0s';x.classList.add('done')}),1700);}),{threshold:.18});
+  document.querySelectorAll('.slide').forEach(s=>io2.observe(s));
 })();
 </script>
 
